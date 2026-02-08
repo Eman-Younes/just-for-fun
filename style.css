@@ -1,0 +1,291 @@
+body{
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    font-family: "pixelify Sans",sans-serif;
+}
+#envelope-container{
+    text-align: center;
+    cursor: pointer;
+}
+@keyframes pulse {
+    0%{
+        transform: scale(1);
+    }
+    50%{
+        transform: scale(1.1);
+    }
+    100%{
+        transform: scale(1);
+    }
+}
+#envelope{
+    width: 200px;
+    animation: pulse 1.5s infinite;
+    cursor: pointer;
+}
+#letter-container{
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+}
+.letter-window{
+    width: 90vw;
+    max-width: 800px;
+    aspect-ratio: 3/2;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: url(images/chatt.jpg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 12px;
+    gap: 5px;
+    padding-top: 120px;
+    padding-bottom: 40px;
+    transform:scale(1.2);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.letter-window.open{
+    transform: scale(1);
+    opacity: 1;
+}
+h1{
+    font-size: 28px; 
+    color: #333;
+    margin: 0 0 10px 0;
+}
+p{
+    font-size: 40px;
+}
+/*waking up*/
+.wakeUp{
+    width: 150px; 
+    margin: 5px 0;
+    transition: width 0.4s ease;
+}
+.letter-window.final .wakeUp{
+    width: 130px;
+}
+.buttons{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+    margin-top: 10px;
+}
+.no-warper{
+    position: relative;
+}
+.btn{
+    width: 100px; 
+    cursor: pointer;
+    user-select: none;
+}
+.yes-btn,
+.no-btn{
+    width: 100px;
+    height: auto;
+    display: inline-block;
+}
+.yes-btn{
+    position: relative;
+    z-index: 2;
+    transform-origin: center center;
+    transition: transform 0.3s ease;
+}
+.no-btn{
+    position: relative;
+    z-index: 1;
+    transition: transform 0.15s ease;
+    cursor: default;
+}
+.final-text{
+    font-size: 20px;
+    line-height: 1.4;
+    text-align: center;
+    display: inline-block;
+    background-color: rgba(255, 240, 240, 0.5);
+    border-radius: 12px;
+    padding: 10px;
+}
+@media (max-width: 480px) {
+    #envelope{
+        width: 150px;
+    }
+    
+    p{
+        font-size: 28px;
+    }
+    
+    .letter-window{
+        width: 95vw;
+        padding-top: 50px;
+        padding-bottom: 15px;
+        gap: 3px;
+    }
+    
+    h1{
+        font-size: 13px;
+        margin: 0 0 5px 0;
+    }
+    
+    .wakeUp{
+        width: 70px;
+    }
+    
+    .letter-window.final .wakeUp{
+        width: 80px;
+    }
+    
+    .buttons{
+        gap: 15px;
+        margin-top: 5px;
+    }
+    
+    .btn,
+    .yes-btn,
+    .no-btn{
+        width: 70px;
+    }
+    
+    .final-text{
+        font-size: 16px;
+        padding: 8px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    #envelope{
+        width: 180px;
+    }
+    
+    p{
+        font-size: 35px;
+    }
+    
+    .letter-window{
+        width: 92vw;
+        padding-top: 100px;
+        padding-bottom: 35px;
+    }
+    
+    h1{
+        font-size: 24px;
+    }
+    
+    .wakeUp{
+        width: 120px;
+    }
+    
+    .letter-window.final .wakeUp{
+        width: 100px;
+    }
+    
+    .buttons{
+        gap: 20px;
+    }
+    
+    .btn,
+    .yes-btn,
+    .no-btn{
+        width: 85px;
+    }
+    
+    .final-text{
+        font-size: 18px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .letter-window{
+        width: 85vw;
+        max-width: 700px;
+    }
+    
+    h1{
+        font-size: 26px;
+    }
+    
+    .wakeUp{
+        width: 140px;
+    }
+    
+    .letter-window.final .wakeUp{
+        width: 120px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .letter-window{
+        max-width: 900px;
+    }
+    
+    h1{
+        font-size: 32px;
+    }
+    
+    .wakeUp{
+        width: 180px;
+    }
+    
+    .letter-window.final .wakeUp{
+        width: 150px;
+    }
+    
+    .btn,
+    .yes-btn,
+    .no-btn{
+        width: 120px;
+    }
+    
+    .final-text{
+        font-size: 24px;
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+    .letter-window{
+        padding-top: 60px;
+        padding-bottom: 20px;
+        gap: 2px;
+    }
+    
+    h1{
+        font-size: 18px;
+        margin: 0;
+    }
+    
+    .wakeUp{
+        width: 80px;
+    }
+    
+    .letter-window.final .wakeUp{
+        width: 60px;
+    }
+    
+    .buttons{
+        gap: 15px;
+        margin-top: 3px;
+    }
+    
+    .btn,
+    .yes-btn,
+    .no-btn{
+        width: 60px;
+    }
+    
+    .final-text{
+        font-size: 14px;
+        padding: 5px;
+    }
+}
